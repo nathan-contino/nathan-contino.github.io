@@ -1029,3 +1029,68 @@ h6:hover .anchor-link {
   opacity: 1;
   pointer-events: auto;
 }
+
+
+/* admonitions */
+.markdown-admonition {
+  padding: 0.75rem 1rem;
+  margin-bottom: 1rem;
+  border-left: 0.25em solid #0969da;
+  border-radius: 0;
+  background-color: var(--bg-muted);
+  color: inherit;
+}
+
+.markdown-admonition-title {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 600;
+  margin: 0 0 0.5rem 0;
+  line-height: 1;
+}
+
+.markdown-admonition-title svg {
+  fill: currentColor;
+  flex-shrink: 0;
+}
+
+.markdown-admonition-content > :first-child {
+  margin-top: 0;
+}
+
+.markdown-admonition-content > :last-child {
+  margin-bottom: 0;
+}
+
+/* Light Mode Colors */
+.markdown-admonition-note { border-left-color: #0550ae; }
+.markdown-admonition-note .markdown-admonition-title { color: #0550ae; }
+
+.markdown-admonition-tip { border-left-color: #1a7f37; }
+.markdown-admonition-tip .markdown-admonition-title { color: #1a7f37; }
+
+.markdown-admonition-important { border-left-color: #8250df; }
+.markdown-admonition-important .markdown-admonition-title { color: #8250df; }
+
+.markdown-admonition-warning { border-left-color: #9a6700; }
+.markdown-admonition-warning .markdown-admonition-title { color: #9a6700; }
+
+.markdown-admonition-caution { border-left-color: #cf222e; }
+.markdown-admonition-caution .markdown-admonition-title { color: #cf222e; }
+
+/* Dark Mode Colors (triggered by .dark class) */
+.dark .markdown-admonition-note { border-left-color: #4493f8; }
+.dark .markdown-admonition-note .markdown-admonition-title { color: #4493f8; }
+
+.dark .markdown-admonition-tip { border-left-color: #3fb950; }
+.dark .markdown-admonition-tip .markdown-admonition-title { color: #3fb950; }
+
+.dark .markdown-admonition-important { border-left-color: #ab7df8; }
+.dark .markdown-admonition-important .markdown-admonition-title { color: #ab7df8; }
+
+.dark .markdown-admonition-warning { border-left-color: #d29922; }
+.dark .markdown-admonition-warning .markdown-admonition-title { color: #d29922; }
+
+.dark .markdown-admonition-caution { border-left-color: #f85149; }
+.dark .markdown-admonition-caution .markdown-admonition-title { color: #f85149; }

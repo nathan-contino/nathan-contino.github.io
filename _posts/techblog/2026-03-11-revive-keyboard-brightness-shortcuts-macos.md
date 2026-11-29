@@ -13,6 +13,8 @@ I miss my old dedicated keyboard brightness keys. Here's how to bring 'em back.
 
 <!-- readmore -->
 
+{% include admonition.html type="note" content="macOS 27 broke this method. As far as i can tell, you can no longer do this with built-in commands." %}
+
 If you've been using Macs for over a decade, you might remember when those keys looked like this:
 
 {% include figure.html url="2026_03_11/2015mbp.webp" description="the 2015 macbook pro: note the dedicated keyboard brightness keys" %}
