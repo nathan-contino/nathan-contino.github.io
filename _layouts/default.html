@@ -95,32 +95,6 @@
   <!-- set the theme to dark and toggle the theme button icon if we detect a (dark) theme setting in local storage OR if the user's browser asks for dark OR if the user is using a Mozilla browser -->
   <body>
     <script type="text/javascript">initTheme()</script>
-    <div style="display:none;">
-      <svg fill="var(--main)" version="2.0" id="rss" role="img" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:space="preserve">
-        <title>subscribe to updates via Atom or RSS</title>
-        <g id="lines__x003C_Group_x003E_">
-          <g id="circle">
-            <path d="M125.896,398.928c0,33.683-27.308,60.999-61.022,60.999c-33.684,0-61.006-27.316-61.006-60.999
-              c0-33.729,27.322-61.038,61.006-61.038C98.588,337.89,125.896,365.198,125.896,398.928z"/>
-          </g>
-          <g>
-            <g>
-              <path d="M0,229.636c0,8.441,6.606,15.379,15.036,15.809c60.318,3.076,100.885,25.031,138.248,62.582
-                c36.716,36.864,60.071,89.759,64.082,137.769c0.686,8.202,7.539,14.524,15.77,14.524h56.701c4.344,0,8.498-1.784,11.488-4.935
-                c2.992-3.15,4.555-7.391,4.333-11.729c-8.074-158.152-130.669-278.332-289.013-286.23c-4.334-0.217-8.564,1.355-11.709,4.344
-                C1.792,164.759,0,168.908,0,173.247V229.636z"/>
-            </g>
-          </g>
-          <g>
-            <g>
-              <path d="M0,73.411c0,8.51,6.713,15.482,15.216,15.819c194.21,7.683,350.315,161.798,358.098,355.879
-                c0.34,8.491,7.32,15.208,15.818,15.208h56.457c4.297,0,8.408-1.744,11.393-4.834c2.985-3.09,4.585-7.258,4.441-11.552
-                C453.181,199.412,261.024,9.27,16.38,1.121C12.089,0.978,7.925,2.583,4.838,5.568C1.751,8.551,0,12.661,0,16.954V73.411z"/>
-            </g>
-          </g>
-        </g>
-    </svg>
-    </div>
     <div class="container">
       <header>
         <nav>
@@ -133,85 +107,7 @@
               </mobile-menu-toggle>
             </div>
           </div>
-          <menu>
-            <a href="/"><span>ABOUT</span></a>
-            <a class="btn btn-rss" href="/feed.xml" target="_blank" title="subscribe to all site updates via RSS-compatible Atom feed">
-              <svg width=".8em" height=".8em" viewBox="0 0 461.432 461.432" style="display:inline-block;" alt="RSS" title="subscribe to blog updates via RSS-compatible Atom feed">
-                <use href="#rss" />
-              </svg>
-            </a>
-            <a href="/blog/"><span>OUTSIDE BLOG</span></a>
-            <a class="btn btn-rss" href="/feed/blog.xml" target="_blank" title="subscribe to blog updates via RSS-compatible Atom feed">
-              <svg width=".8em" height=".8em" viewBox="0 0 461.432 461.432" style="display:inline-block;" alt="RSS" title="subscribe to blog updates via RSS-compatible Atom feed">
-                <use href="#rss" />
-              </svg>
-            </a>
-            <a href="/techblog/"><span>INSIDE BLOG</span></a>
-            <a class="btn btn-rss" href="/feed/techblog.xml" target="_blank" title="subscribe to tech blog updates via RSS-compatible Atom feed">
-              <svg width=".8em" height=".8em" viewBox="0 0 461.432 461.432" style="display:inline-block;" alt="RSS" title="subscribe to tech blog updates via RSS-compatible Atom feed">
-                <use href="#rss" />
-              </svg>
-            </a>
-            <a href="/writing/"><span>WRITING</span></a>
-            <a href="/resume/"><span>RÉSUMÉ</span></a>
-            <a href="/reading-log/"><span>BOOK LOG</span></a>
-            <a class="btn btn-rss" href="/feed/books.xml" target="_blank" title="subscribe to blog updates via RSS-compatible Atom feed">
-              <svg width=".8em" height=".8em" viewBox="0 0 461.432 461.432" style="display:inline-block;" alt="RSS" title="subscribe to book reviews via RSS-compatible Atom feed">
-                <use href="#rss" />
-              </svg>
-            </a>
-            <a href="/projects/"><span>PROJECTS</span></a>
-            <a class="theme-toggle" alt="toggle site theme" title="toggle site theme" id="theme-toggle" onclick="toggleTheme()"><span></span></a>
-          </menu>
-          <mobile-menu>
-            <input type="checkbox" id="menuToggle">
-            <ul>
-              <li class="mobile-menu-row">
-                <a class="btn btn-rss" style="text-align: left;" href="/feed.xml" target="_blank">
-                  <svg width=".8em" height=".8em" viewBox="0 0 461.432 461.432" style="display:inline-block;" alt="RSS" title="subscribe to all site updates via RSS-compatible Atom feed">
-                    <use href="#rss" />
-                  </svg>
-                </a>
-                <a href="/">ABOUT</a>
-              </li>
-              <li class="mobile-menu-row">
-                <a class="btn btn-rss" style="text-align: left;" href="/feed/blog.xml" target="_blank">
-                  <svg width=".8em" height=".8em" viewBox="0 0 461.432 461.432" style="display:inline-block;" alt="RSS" title="subscribe to tech blog updates via RSS-compatible Atom feed">
-                    <use href="#rss" />
-                  </svg>
-                </a>
-                <a href="/blog/">OUTSIDE BLOG</a>
-              </li>
-              <li class="mobile-menu-row">
-                <a class="btn btn-rss" style="text-align:left;" href="/feed/techblog.xml" target="_blank"> 
-                  <svg width=".8em" height=".8em" viewBox="0 0 461.432 461.432" style="display:inline-block;" alt="RSS" title="subscribe to tech blog updates via RSS-compatible Atom feed">
-                    <use href="#rss" />
-                  </svg>
-                </a>
-                <a href="/techblog/">INSIDE BLOG</a>
-              </li>
-              <li class="mobile-menu-row">
-                <a href="/writing/">WRITING</a>
-              </li>
-              <li class="mobile-menu-row">
-                <a href="/resume/">RÉSUMÉ</a>
-              </li>
-              <li class="mobile-menu-row">
-                <a class="btn btn-rss" style="text-align: left;" href="/feed/books.xml" target="_blank">
-                  <svg width=".8em" height=".8em" viewBox="0 0 461.432 461.432" style="display:inline-block;" alt="RSS" title="subscribe to book reviews via RSS-compatible Atom feed">
-                    <use href="#rss" />
-                  </svg>
-                </a>
-                <a href="/reading-log/">BOOK LOG</a>
-              </li>
-              <li class="mobile-menu-row">
-                <a href="/projects/">PROJECTS</a>
-              </li>
-              <li class="mobile-menu-row">
-                <a class="theme-toggle" alt="toggle site theme" title="toggle site theme" id="theme-toggle-mobile" onclick="toggleTheme()"></a>
-              </li>
-            </ul>
-          </mobile-menu>
+          {% include site-nav.html %}
         </nav>
       </header>
       <main id="page-container">
@@ -272,6 +168,19 @@
       </div>
     </main>
   </body>
+  <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="display: none;">
+    <symbol id="rss" viewBox="0 0 460 460">
+      <path d="M125.896,398.928c0,33.683-27.308,60.999-61.022,60.999c-33.684,0-61.006-27.316-61.006-60.999
+        c0-33.729,27.322-61.038,61.006-61.038C98.588,337.89,125.896,365.198,125.896,398.928z" />
+      <path d="M0,229.636c0,8.441,6.606,15.379,15.036,15.809c60.318,3.076,100.885,25.031,138.248,62.582
+        c36.716,36.864,60.071,89.759,64.082,137.769c0.686,8.202,7.539,14.524,15.77,14.524h56.701c4.344,0,8.498-1.784,11.488-4.935
+        c2.992-3.15,4.555-7.391,4.333-11.729c-8.074-158.152-130.669-278.332-289.013-286.23c-4.334-0.217-8.564,1.355-11.709,4.344
+        C1.792,164.759,0,168.908,0,173.247V229.636z" />
+      <path d="M0,73.411c0,8.51,6.713,15.482,15.216,15.819c194.21,7.683,350.315,161.798,358.098,355.879
+        c0.34,8.491,7.32,15.208,15.818,15.208h56.457c4.297,0,8.408-1.744,11.393-4.834c2.985-3.09,4.585-7.258,4.441-11.552
+        C453.181,199.412,261.024,9.27,16.38,1.121C12.089,0.978,7.925,2.583,4.838,5.568C1.751,8.551,0,12.661,0,16.954V73.411z" />
+    </symbol>
+  </svg>
 </html>
 
 

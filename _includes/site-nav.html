@@ -1,0 +1,55 @@
+{% assign nav_items = site.data.nav.items %}
+
+<menu>
+  {% for item in nav_items %}
+    <a href="{{ item.url | relative_url }}"><span>{{ item.label }}</span></a>
+    {% if item.rss %}
+      <a class="btn btn-rss"
+         href="{{ item.rss.url | relative_url }}"
+         target="_blank"
+         rel="noopener noreferrer"
+         title="{{ item.rss.title }}"
+         aria-label="{{ item.rss.title }}">
+        {% include rss-icon.html %}
+      </a>
+    {% endif %}
+  {% endfor %}
+  <a class="theme-toggle"
+     role="button"
+     tabindex="0"
+     aria-label="Toggle site theme"
+     title="Toggle site theme"
+     id="theme-toggle"
+     onclick="toggleTheme()"><span></span></a>
+</menu>
+
+<mobile-menu>
+  <input type="checkbox" id="menuToggle">
+  <ul>
+    {% for item in nav_items %}
+      <li class="mobile-menu-row">
+        {% if item.rss %}
+          <a class="btn btn-rss"
+             style="text-align: left;"
+             href="{{ item.rss.url | relative_url }}"
+             target="_blank"
+             rel="noopener noreferrer"
+             title="{{ item.rss.title }}"
+             aria-label="{{ item.rss.title }}">
+            {% include rss-icon.html %}
+          </a>
+        {% endif %}
+        <a href="{{ item.url | relative_url }}">{{ item.label }}</a>
+      </li>
+    {% endfor %}
+    <li class="mobile-menu-row">
+      <a class="theme-toggle"
+         role="button"
+         tabindex="0"
+         aria-label="Toggle site theme"
+         title="Toggle site theme"
+         id="theme-toggle-mobile"
+         onclick="toggleTheme()"></a>
+    </li>
+  </ul>
+</mobile-menu>

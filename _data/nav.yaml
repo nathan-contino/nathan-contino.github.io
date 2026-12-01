@@ -1,0 +1,33 @@
+items:
+  - label: ABOUT
+    url: /
+    rss:
+      url: /feed.xml
+      title: Subscribe to all site updates via RSS-compatible Atom feed
+
+  - label: OUTSIDE BLOG
+    url: /blog/
+    rss:
+      url: /feed/blog.xml
+      title: Subscribe to outside blog updates via RSS-compatible Atom feed
+
+  - label: INSIDE BLOG
+    url: /techblog/
+    rss:
+      url: /feed/techblog.xml
+      title: Subscribe to inside blog updates via RSS-compatible Atom feed
+
+  - label: WRITING
+    url: /writing/
+
+  - label: RÉSUMÉ
+    url: /resume/
+
+  - label: BOOK LOG
+    url: /reading-log/
+    rss:
+      url: /feed/books.xml
+      title: Subscribe to book reviews via RSS-compatible Atom feed
+
+  - label: PROJECTS
+    url: /projects/
