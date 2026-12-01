@@ -640,6 +640,16 @@ menu a svg {
   transform: skewX(-30deg);
 }
 
+menu a {
+  display: inline-flex;
+  align-items: center;
+}
+
+/* Pull the RSS button tight against the preceding link */
+menu a + a.btn-rss {
+  margin-left: -0.75rem; /* adjust to match your gap/spacing */
+}
+
 mobile-menu {
   position: absolute;
   overflow: hidden;

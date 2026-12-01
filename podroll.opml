@@ -34,7 +34,6 @@
 			<outline xmlUrl="https://rss.art19.com/the-urbanist-agenda" type="rss" text="The Urbanist Agenda" />
 			<outline text="Big Biology" xmlUrl="https://api.substack.com/feed/podcast/120946.rss" type="rss" />
 			<outline xmlUrl="https://www.thisamericanlife.org/podcast/rss.xml" type="rss" text="This American Life" />
-			<outline text="Articles of Interest" type="rss" xmlUrl="http://feeds.99percentinvisible.org/articlesofinterestpodcast" />
 			<outline type="rss" text="Articles of Interest" xmlUrl="https://feed.articlesofinterest.club/" />
 			<outline text="The Climate Denier&apos;s Playbook" xmlUrl="https://rss.art19.com/the-climate-deniers-playbook" type="rss" />
 			<outline xmlUrl="https://cdn.atp.fm/rss/public?wtvryzdm" text="Accidental Tech Podcast" type="rss" />

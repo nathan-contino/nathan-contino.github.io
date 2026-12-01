@@ -1,0 +1,37 @@
+---
+layout: null
+---
+<?xml version="1.0" encoding="utf-8"?>
+<?xml-stylesheet type="text/xsl" href="{{ '/feed.xslt.xml' | relative_url }}"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <generator uri="https://jekyllrb.com" version="{{ jekyll.version }}">Jekyll</generator>
+  <link href="{{ page.url | absolute_url }}" rel="self" type="application/atom+xml" />
+  <link href="{{ '/reading-log/' | absolute_url }}" rel="alternate" type="text/html" />
+  <updated>{{ site.time | date_to_xmlschema }}</updated>
+  <id>{{ page.url | absolute_url }}</id>
+  <title type="html">{{ site.title | smartify | xml_escape }} - Book Reviews</title>
+  <subtitle>My highly subjective thoughts on books I've read.</subtitle>
+
+  {%- assign books = site.data.books | sort: "date" | reverse -%}
+  {%- assign book_limit = site.feed.posts_limit | default: 1000 -%}
+  {%- for book in books limit: book_limit -%}
+    {%- assign slug_id = book.title | append: "-" | append: book.date | slugify -%}
+    {%- assign item_url = "/reading-log/#" | append: slug_id | absolute_url -%}
+  <entry>
+    <title type="html">{{ book.title | smartify | strip_html | normalize_whitespace | xml_escape }}</title>
+    <link href="{{ item_url }}" rel="alternate" type="text/html" title="{{ book.title | xml_escape }}" />
+    <published>{{ book.date | date_to_xmlschema }}</published>
+    <updated>{{ book.date | date_to_xmlschema }}</updated>
+    <id>{{ item_url }}</id>
+    <content type="html">{{ book.notes | strip | xml_escape }}</content>
+    {% if book.author %}
+    <author>
+      <name>{{ book.author | xml_escape }}</name>
+    </author>
+    {% endif %}
+    {% if book.notes %}
+    <summary type="html">{{ book.notes | strip_html | normalize_whitespace | markdownify | xml_escape }}</summary>
+    {% endif %}
+  </entry>
+  {%- endfor -%}
+</feed>

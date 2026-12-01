@@ -12,40 +12,93 @@
   {% endif %}
 
   {%- if include.category -%}
-    {%- assign feed_posts = site.categories[include.category] -%}
+    {%- assign source_posts = site.categories[include.category] -%}
   {%- else -%}
-    {%- assign feed_posts = site.posts -%}
+    {%- assign source_posts = site.posts -%}
   {%- endif -%}
-  {%- assign post_limit = site.feed.posts_limit | default: 200 -%}
 
-  {% for post in feed_posts limit: post_limit %}
-  <entry>
-    <title type="html">{{ post.title | smartify | strip_html | normalize_whitespace | xml_escape }}</title>
-    <link href="{{ post.url | absolute_url }}" rel="alternate" type="text/html" title="{{ post.title | xml_escape }}" />
-    <published>{{ post.date | date_to_xmlschema }}</published>
-    <updated>{{ post.last_modified_at | default: post.date | date_to_xmlschema }}</updated>
-    <id>{{ post.id | absolute_url }}</id>
-    <content type="html" xml:base="{{ post.url | absolute_url }}">
-      {%- capture clean_content -%}
-        {%- assign parts = post.content | split: '<!-- lightbox-start -->' -%}
-        {%- for part in parts -%}
-          {%- if part contains '<!-- lightbox-end -->' -%}
-            {{ part | split: '<!-- lightbox-end -->' | last }}
-          {%- else -%}
-            {{ part }}
-          {%- endif -%}
-        {%- endfor -%}
-      {%- endcapture -%}
-      {{ clean_content | strip | xml_escape }}
-    </content>
-    {% if post.author %}
-    <author>
-      <name>{{ post.author | xml_escape }}</name>
-    </author>
-    {% endif %}
-    {% if post.excerpt %}
-    <summary type="html">{{ post.excerpt | strip_html | normalize_whitespace | xml_escape }}</summary>
-    {% endif %}
-  </entry>
-  {% endfor %}
+  {%- comment -%} Build sortable "YYYYMMDDHHMMSS|type|index" tokens {%- endcomment -%}
+  {%- assign combined_tokens = "" | split: "" -%}
+
+  {%- for post in source_posts -%}
+    {%- assign ts = post.date | date: "%Y%m%d%H%M%S" -%}
+    {%- assign token = ts | append: "|post|" | append: forloop.index0 -%}
+    {%- assign token_arr = token | split: "^^" -%}
+    {%- assign combined_tokens = combined_tokens | concat: token_arr -%}
+  {%- endfor -%}
+
+  {%- unless include.category and include.category != "books" and include.category != "reading" -%}
+    {%- for book in site.data.books -%}
+      {%- if include.category and book.category != include.category -%}
+        {%- continue -%}
+      {%- endif -%}
+      {%- assign ts = book.date | date: "%Y%m%d%H%M%S" -%}
+      {%- assign token = ts | append: "|book|" | append: forloop.index0 -%}
+      {%- assign token_arr = token | split: "^^" -%}
+      {%- assign combined_tokens = combined_tokens | concat: token_arr -%}
+    {%- endfor -%}
+  {%- endunless -%}
+
+  {%- assign sorted_tokens = combined_tokens | sort | reverse -%}
+  {%- assign item_limit = site.feed.posts_limit | default: 200 -%}
+
+  {%- for token in sorted_tokens limit: item_limit -%}
+    {%- assign parts = token | split: "|" -%}
+    {%- assign kind = parts[1] -%}
+    {%- assign idx = parts[2] | plus: 0 -%}
+
+    {%- if kind == "post" -%}
+      {%- assign post = source_posts[idx] -%}
+      <entry>
+        <title type="html">{{ post.title | smartify | strip_html | normalize_whitespace | xml_escape }}</title>
+        <link href="{{ post.url | absolute_url }}" rel="alternate" type="text/html" title="{{ post.title | xml_escape }}" />
+        <published>{{ post.date | date_to_xmlschema }}</published>
+        <updated>{{ post.last_modified_at | default: post.date | date_to_xmlschema }}</updated>
+        <id>{{ post.id | absolute_url }}</id>
+        <content type="html" xml:base="{{ post.url | absolute_url }}">
+          {%- capture clean_content -%}
+            {%- assign lb_parts = post.content | split: '<!-- lightbox-start -->' -%}
+            {%- for part in lb_parts -%}
+              {%- if part contains '<!-- lightbox-end -->' -%}
+                {{ part | split: '<!-- lightbox-end -->' | last }}
+              {%- else -%}
+                {{ part }}
+              {%- endif -%}
+            {%- endfor -%}
+          {%- endcapture -%}
+          {{ clean_content | strip | xml_escape }}
+        </content>
+        {% if post.author %}
+        <author>
+          <name>{{ post.author | xml_escape }}</name>
+        </author>
+        {% endif %}
+        {% if post.excerpt %}
+        <summary type="html">{{ post.excerpt | strip_html | normalize_whitespace | xml_escape }}</summary>
+        {% endif %}
+      </entry>
+
+    {%- elsif kind == "book" -%}
+      {%- assign book = site.data.books[idx] -%}
+      {%- assign slug_id = book.title | append: "-" | append: book.date | slugify -%}
+      {%- assign item_url = "/reading-log/#" | append: slug_id | absolute_url -%}
+      {%- assign book_html = book.notes | default: "" | markdownify | strip -%}
+      <entry>
+        <title type="html">{{ book.title | smartify | strip_html | normalize_whitespace | xml_escape }}</title>
+        <link href="{{ item_url }}" rel="alternate" type="text/html" title="{{ book.title | xml_escape }}" />
+        <published>{{ book.date | date_to_xmlschema }}</published>
+        <updated>{{ book.date | date_to_xmlschema }}</updated>
+        <id>{{ item_url }}</id>
+        <content type="html" xml:base="{{ '/reading-log/' | absolute_url }}">{{ book_html | xml_escape }}</content>
+        {% if book.author %}
+        <author>
+          <name>{{ book.author | xml_escape }}</name>
+        </author>
+        {% endif %}
+        {% if book.notes %}
+        <summary type="html">{{ book_html | strip_html | normalize_whitespace | xml_escape }}</summary>
+        {% endif %}
+      </entry>
+    {%- endif -%}
+  {%- endfor -%}
 </feed>
