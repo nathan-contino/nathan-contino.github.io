@@ -30,7 +30,7 @@ layout: null
     </author>
     {% endif %}
     {% if book.notes %}
-    <summary type="html">{{ book.notes | strip_html | normalize_whitespace | markdownify | xml_escape }}</summary>
+    <summary type="html">{{ book.notes | strip_html | normalize_whitespace | xml_escape }}</summary>
     {% endif %}
   </entry>
   {%- endfor -%}
