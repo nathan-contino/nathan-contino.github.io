@@ -21,7 +21,7 @@ On this page, you'll find my highly subjective thoughts on books. If you want to
     {% for book in site.data.books %}
     {% assign anchor = book.title | append: '-' | append: book.date | slugify %}
     <tr id="{{ anchor }}">
-      <td><a href="#{{ anchor }}"></a><b>{{ book.title }}</b></td>
+      <td><b>{{ book.title }}</b></td>
       <td>{{ book.author }}</td>
       <td>{{ book.date | date: "%b %Y"}}</td>
       <td>{{ book.notes | markdownify }}</td>
