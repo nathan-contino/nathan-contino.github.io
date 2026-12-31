@@ -310,6 +310,37 @@ img {
   object-fit: cover;
 }
 
+/* app screenshots: bare rounded shots in a row that scrolls on narrow screens */
+.app-shots {
+  display: flex;
+  justify-content: safe center;
+  gap: 1.25rem;
+  margin: 1rem 0 1.5rem;
+  padding: 0.5rem 0 1rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+}
+
+.app-shots img {
+  flex: none;
+  width: min(260px, 70vw);
+  height: auto;
+  border: none;
+  border-radius: 28px;
+  box-shadow: 0 4px 24px #00000026;
+  scroll-snap-align: center;
+}
+
+/* oled shots vanish into the black page without an edge */
+.dark .app-shots img {
+  box-shadow: 0 0 0 1px #333;
+}
+
+.app-shots img.mac {
+  width: 100%;
+  border-radius: 10px;
+}
+
 figure {
   width: 120%;
   align-self: center;

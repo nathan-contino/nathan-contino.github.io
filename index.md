@@ -7,11 +7,9 @@ permalink: /
 {% capture nate_content %}
 I'm Nathan Contino. Some call me... Nate.
 
-Documentarian. Computerman.
-
-[Retro-futurist.](https://tanglefootcycles.com/musings/retro-futurism/)
-
 Resident of the White Mountains of New Hampshire.
+
+Computerman. Writer of [developer documentation](/writing/). Published [author](https://magpi.raspberrypi.com/books/camera-guide-2nd-edition). Developer of [Periklyne](https://periklyne.github.io) and [Cnoön](https://cnoon-app.github.io). [Retro-futurist](https://tanglefootcycles.com/musings/retro-futurism/).
 
 I enjoy:
 
